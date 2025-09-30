@@ -57,6 +57,8 @@ Markup('<strong>Hello %s!</strong>') % '<blink>hacker</blink>'
 Markup.escape('<blink>hacker</blink>')
 Markup('<em>Marked up</em> &raquo; HTML').striptags()
 
+
+
 '''
 str(randint(1,30))
 <h1>Hey!</h1>
