@@ -2,14 +2,17 @@
 
 <html>
     <head>
-        <title>Hello from Flask</title>
-        {% if person %}
-        <h1> {{ person }}!</h1>
-        {% else %}
-        <h1>Hello, World!</h1>
-        {% endif %}
+        {% block head %}
+        <title>Flask Auth Demo</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+        >
+        {% endblock %}
     </head>
     <body>
-
+        <div style="margin-top: 4rem;" class='container'>
+        {% block body %}{% endblock %}
+        </div>
     </body>
 </html>

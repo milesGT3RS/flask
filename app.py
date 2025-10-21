@@ -1,6 +1,6 @@
 from flask import Flask
 from random import randint
-from flask import render_template
+from flask import render_template, request
 from flask import url_for
 from flask import request
 from markupsafe import Markup
@@ -14,7 +14,44 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return render_template("hello.html")
+    return render_template("base.html")
+
+@app.route("/submit-material", methods=["POST"])
+def submit():
+    first_name =request.form["first_name"]
+    print(first_name)
+    return "form submitted"
+
+@app.route("materials")
+def view_materials():
+    return render_template('view-materials.html', materials=data)
+
+class Material:
+    name = "Default Name"
+    cost = 0.00
+    description = "Default description to display on screen"
+    quantity = 0
+
+    def __init__(self):
+        pass
+
+d = [ Material(), a ] # make a list with an object in it
+
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+@app.route("/materials", methods=["GET", "POST"])
+def view_materials():
+    if request.method == 'GET':
+        # do GET stuff
+        pass
+    elif request.method == 'POST':
+        # do post stuff, like store form field data
+        print(f"Form submitted with name {request.form["name"]}")
+        pass
+    
+    return render_template('view-materials.html', materials=d)
 
 @app.route('/login')
 def login():
