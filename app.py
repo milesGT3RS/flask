@@ -2,57 +2,62 @@ from flask import Flask
 from random import randint
 from flask import render_template, request
 from flask import url_for
-from flask import request
 from markupsafe import Markup
+import os
+from flask_sqlalchemy import SQLAlchemy 
+from flask_migrate import Migrate
+import sqlalchemy.orm as so 
+import sqlalchemy as sa
+from config import Config
+
+basedir=os.path.abspath(os.path.dirname(__file__)) #stores folder name 
 
 app = Flask(__name__)
+app.config.from_object(Config)
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
-#@app.route("/")
-#def hW():
-#    return "<p>Hello, World!</p>"
-#    return render_template('hello.html')
+from app import routes, models
 
-@app.route('/')
-def home():
-    return render_template("base.html")
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "app.db") #configureing name of db file
+# two different parts of db itself
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
-@app.route("/submit-material", methods=["POST"])
-def submit():
-    first_name =request.form["first_name"]
-    print(first_name)
-    return "form submitted"
+from app import routes, models
 
-@app.route("materials")
-def view_materials():
-    return render_template('view-materials.html', materials=data)
-
-class Material:
-    name = "Default Name"
-    cost = 0.00
-    description = "Default description to display on screen"
-    quantity = 0
+class Material(db.Model):
+    name:so.Mapped[str] = so.mapped_column(primary_key = True) #index=True optimizes for search
+    cost:so.Mapped[float] = so.mapped_column(index=True, default=0.00)
+    description:so.Mapped[str] = so.mapped_column(default="string of somesort")
+    quantity:so.Mapped[int] = so.mapped_column(default=0)
 
     def __init__(self):
         pass
 
-d = [ Material(), a ] # make a list with an object in it
-
 @app.route('/')
 def home():
     return render_template('home.html')
-
+#data display endpoit
 @app.route("/materials", methods=["GET", "POST"])
 def view_materials():
+    query = sa.select(Material)
+    d = db.seesion.scalars(query).all()
     if request.method == 'GET':
         # do GET stuff
         pass
     elif request.method == 'POST':
         # do post stuff, like store form field data
         print(f"Form submitted with name {request.form["name"]}")
+        obj = Material()
+        obj.description = request.form["description"]
+        db.session.add(obj)
+
         pass
-    
+    db.session.commit # commit changes at the end of the route
     return render_template('view-materials.html', materials=d)
 
+'''
 @app.route('/login')
 def login():
     return 'Login'
@@ -77,6 +82,16 @@ def login_post():
 
 #url_for('static', filename='style.css')
 
+@app.route('/')
+def home():
+    return render_template("base.html")
+
+@app.route("/submit-material", methods=["POST"])
+def submit():
+    first_name =request.form["first_name"]
+    print(first_name)
+    return "form submitted"
+
 @app.route('/projects/')
 def projects():
     return 'The project page'
@@ -93,7 +108,7 @@ def hello(name=None):
 Markup('<strong>Hello %s!</strong>') % '<blink>hacker</blink>'
 Markup.escape('<blink>hacker</blink>')
 Markup('<em>Marked up</em> &raquo; HTML').striptags()
-
+'''
 
 
 '''
