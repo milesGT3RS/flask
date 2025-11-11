@@ -9,22 +9,27 @@ from flask_migrate import Migrate
 import sqlalchemy.orm as so 
 import sqlalchemy as sa
 from config import Config
+from flask_login import LoginManager
+from models import User
 
 basedir=os.path.abspath(os.path.dirname(__file__)) #stores folder name 
 
 app = Flask(__name__)
 app.config.from_object(Config)
+# two different parts of db itself (db, migrate)
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
+login = LoginManager(app)
+login.login_view = 'login'
 
-from app import routes, models
+#from app import routes, models
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "app.db") #configureing name of db file
-# two different parts of db itself
-db = SQLAlchemy(app)
-migrate = Migrate(app, db)
 
-from app import routes, models
+#db = SQLAlchemy(app)
+#migrate = Migrate(app, db)
+
+
 
 class Material(db.Model):
     name:so.Mapped[str] = so.mapped_column(primary_key = True) #index=True optimizes for search
@@ -57,6 +62,11 @@ def view_materials():
     db.session.commit # commit changes at the end of the route
     return render_template('view-materials.html', materials=d)
 
+
+
+
+
+#from app import routes, models
 '''
 @app.route('/login')
 def login():
