@@ -1,6 +1,6 @@
 from flask import Flask
 from random import randint
-from flask import render_template, request
+from flask import render_template, request, redirect
 from flask import url_for
 from markupsafe import Markup
 import os
@@ -28,8 +28,6 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "ap
 
 #db = SQLAlchemy(app)
 #migrate = Migrate(app, db)
-
-
 
 class Material(db.Model):
     name:so.Mapped[str] = so.mapped_column(primary_key = True) #index=True optimizes for search
@@ -61,9 +59,6 @@ def view_materials():
         pass
     db.session.commit # commit changes at the end of the route
     return render_template('view-materials.html', materials=d)
-
-
-
 
 
 #from app import routes, models
