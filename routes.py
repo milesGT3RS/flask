@@ -1,11 +1,12 @@
 from flask_login import current_user, login_user
 import sqlalchemy as sa
 from app import db
-from app.models import User
 from flask_login import logout_user
 from flask_login import login_required
 from flask import request
 from urllib.parse import urlsplit
+from models import User
+from flask import render_template
 
 
 @app.route('/login', methods=['GET', 'Post'])

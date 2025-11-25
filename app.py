@@ -10,7 +10,7 @@ import sqlalchemy.orm as so
 import sqlalchemy as sa
 from config import Config
 from flask_login import LoginManager
-from models import User
+# from models import User
 
 basedir=os.path.abspath(os.path.dirname(__file__)) #stores folder name 
 
@@ -22,7 +22,12 @@ migrate = Migrate(app, db)
 login = LoginManager(app)
 login.login_view = 'login'
 
-#from app import routes, models
+from models import User
+
+
+@login.user_loader
+def load_user(id):
+    return db.session.get(User, int(id))
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "app.db") #configureing name of db file
 
@@ -40,7 +45,7 @@ class Material(db.Model):
 
 @app.route('/')
 def home():
-    return render_template('home.html')
+    return render_template('index.html')
 #data display endpoit
 @app.route("/materials", methods=["GET", "POST"])
 def view_materials():
@@ -59,6 +64,7 @@ def view_materials():
         pass
     db.session.commit # commit changes at the end of the route
     return render_template('view-materials.html', materials=d)
+
 
 
 #from app import routes, models
@@ -105,10 +111,7 @@ def projects():
 def about():
     return "<p>Something about info</p>"
 
-@app.route('/hello/')
-@app.route('/hello/<name>')
-def hello(name=None):
-    return render_template('hello.html', person=name)
+
 
 Markup('<strong>Hello %s!</strong>') % '<blink>hacker</blink>'
 Markup.escape('<blink>hacker</blink>')

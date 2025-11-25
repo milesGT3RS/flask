@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    {% extends "base.html" %}
+    {% block head%}
+    {{ super() }}
+    <style>
+        .centered {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero {
+            display: block;
+            text-align: center;
+            
+        }
+        h1, p {
+            font-size: 400%;
+        }
+    </style>
+    {% endblock %}  
+    {% block body %}
+    <div class="centered">
+        <div class="hero">
+            <h1>Flask Auth Demo</h1>
+            <p>A demonstration</p>
+        </div>
+    </div>
+    {% endblock %}
+
+
+    {% block content %}
+        <h1>Hi, {{ current_user.username }}!</h1>
+        {% for post in posts %}
+        <div><p>{{ post.author.username }} says: <b>{{ post.body }}</b></p></div>
+        {% endfor %}
+    {% endblock %}
+</html>
