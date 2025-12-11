@@ -1,39 +1,207 @@
+<!--http://127.0.0.1:8080/displayData.html-->
 <!DOCTYPE html>
 <html>
+	<head>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+        <title>Earthquake Simulation</title>
     {% extends "base.html" %}
-    {% block head%}
+    {% block head %}
     {{ super() }}
-    <style>
-        .centered {
-            display: flex;
-            height: 100vh;
-            justify-content: center;
-            align-items: center;
-        }
-        .hero {
-            display: block;
-            text-align: center;
-            
-        }
-        h1, p {
-            font-size: 400%;
-        }
-    </style>
-    {% endblock %}  
+		<style>
+			.inline {
+				display: inline-block;
+			}
+			nav {
+				background-color: darkgray;
+			}
+			.fullwidth {
+				width: 100%;
+			}
+			.parent {
+				display: grid;
+				grid-template-columns: 2fr 2fr;
+				grid-template-rows: 1fr;
+				grid-column-gap: 10px;
+				grid-row-gap: 0px;
+			}
+			.parent2 {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				grid-template-rows: repeat(5, 1fr);
+				grid-column-gap: 0px;
+				grid-row-gap: 0px;
+			}
+			.title {
+				text-align: center;
+				background-color: greenyellow;
+			}
+			article {
+				background-color: #129542;
+				
+			}
+			h2 {
+				color: darkgray;
+			}
+			.top-bar-wrapper {
+				display: flex;
+				background-color: lime;
+			}
+			.top-bar-wrapper img {
+				flex-grow: 0;
+				width: 100px;
+				height: 100px;	
+			}
+			.top-bar-text {
+				flex-grow: 1;
+				background-color: pink;
+				text-align: center;	
+			}
+			.card {
+				border: 2px;
+				border-style: inset;
+				border-color: black;
+			}
+			.flex-container {
+				display: flex;
+				flex-direction: column;
+				flex-grow: 1;
+				border: 2px;
+				border-color: black;
+				background-color: #129542;
+				height: 200px;
+				width: 150px;
+			}
+			.photo-beside {
+				display: flex;
+			}
+			.photo-wrapper {
+				flex-grow: 2;
+			}
+			.photo-wrapper img {
+				width: 100%;
+			}
+			.box-top {
+				display:flex;
+			}
+			.box-top > div {
+				box-sizing: border-box;
+			}
+			.box-topleft{
+				border: 2px;
+				border-style: inset;
+				border-color: black;
+				width: 35px;
+			}
+			.box-topright{
+				border: 2px;
+				border-style: inset;
+				border-color: black;
+				width: 35px;
+			}
+			.box-middle{
+				border: 2px;
+				border-style: inset;
+				border-color: black;
+				width: 35px;
+
+			}
+		</style>
+	{% endblock %}  
     {% block body %}
-    <div class="centered">
-        <div class="hero">
-            <h1>Flask Auth Demo</h1>
-            <p>A demonstration</p>
-        </div>
-    </div>
+	</head>
+	<body>
+		<header class="container">
+			<!-- <img class='inline' src="https://placecats.com/400/400" width="100" height="100" /> -->
+			<div class="title">
+				<div class="top-bar-wrapper">
+					<img src="https://placecats.com/100/100"/>
+					<div class="top-bar-text">>
+						<h1>Shake Table: For Earthquake Simulations</h1>
+						<p>Description</p>
+					</div>
+				</div>
+			</div>
+			<nav>
+				<ul>
+				  <li>Home</li>
+                <li>
+                    <details class="dropdown">
+                        <summary>
+                            <a href="/WEB--demo/test.html"></a>Tests
+                        </summary>
+                        <ul dir="rtl">
+                            <li><a href="#">Recent Tests</a></li>
+                            <li><a href="#">New Tests</a></li>
+                            <li><a href="#">Upload Test Data</a></li>
+                        </ul>
+                    </details>
+                </li>
+				  <li><a href="/WEB--demo/displayData.html">Results</a></li>
+				  <li><a href="/WEB--demo/dataEntry.html">Account</a></li>
+				  <li>Support</li>
+				  <li>About</li>
+				</ul>
+				<ul>
+					<li>
+						<form>
+							<fieldset role="group">
+							  <input
+								type="email"
+								name="email"
+								placeholder="Type a search term..."
+								autocomplete="email"
+							  />
+							  <input type="submit" value="Search" />
+							</fieldset>
+						</form>
+					</li>
+				</ul>
+			</nav>
+		</header>
     {% endblock %}
-
-
-    {% block content %}
-        <h1>Hi, {{ current_user.username }}!</h1>
-        {% for post in posts %}
-        <div><p>{{ post.author.username }} says: <b>{{ post.body }}</b></p></div>
-        {% endfor %}
-    {% endblock %}
-</html>
+		<main class="container">
+			<div class="photo-beside">
+				<div class="flex-container">
+					<div>1</div>
+					<div>2</div>
+					<div>3</div>
+				</div>
+				<div class="photo-wrapper">
+					<img class="fullwidth" src="https://media.gosciencegirls.com/wp-content/uploads/2021/05/PHOTOSYNTHESIS.jpg" />
+				</div>
+			</div>
+			
+			<section class="parent">
+				<!--article style="border: 5px solid black;">Card Big</article-->
+	{% block content %}		
+				<div>
+						<details class="dropdown">
+							<summary role="button">Recent Tests</summary>
+							<ul>
+								<li><a href="#">Test1</a></li>
+								<li><a href="#">Test2</a></li>
+								<li><a href="#">Test3</a></li>
+								<li><a href="#">Test4</a></li>
+							</ul>
+							</details>
+						<details class="dropdown">
+							<summary role="button">Run Test</summary>
+							<ul>
+								<li><a href="#">New</a></li>
+								<li><a href="#">New from existing</a></li>
+							</ul>
+							</details>
+						<article class="card">Data</article>
+				</div>
+	{% endblock %}		
+			</section>
+		</main>
+		<footer>
+			
+		</footer>
+	</body>
+</html>            
+<!-- fix search bar to contents; make header and nav seamless, add box to left of img, 
+ add six boxes at bottom of page, then page footer
+ <article class="card">Recent Tests</article>
+ -->

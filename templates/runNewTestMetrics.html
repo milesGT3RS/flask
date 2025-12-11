@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+        <title>Run New Test</title>
+        <style>
+            article {
+                background-color: #129542;
+            }
+            .card {
+                border: 2px;
+				border-style: inset;
+				border-color: black;
+            }
+            .parent {
+                display: grid;
+				grid-template-columns: 2fr ;
+				grid-template-rows: 1fr;
+				grid-column-gap: 10px;
+				grid-row-gap: 0px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1 class="card">Select Weight and Scale of Model</h1>
+        <header class="container">
+            <div>
+            
+            </div>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="/WEB--demo/index.html">Home</a></li>
+                <li>
+                    <details class="dropdown">
+                        <summary>
+                            Tests
+                        </summary>
+                        <ul dir="rtl">
+                            <li><a href="#">Recent Tests</a></li>
+                            <li><a href="#">New Tests</a></li>
+                            <li><a href="#">Upload Test Data</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>Results</li>
+                <li><a href="/WEB--demo/dataEntry.html">Account</a></li>
+                <li>Support</li>
+                <li>About</li>
+            </ul>
+        </nav>
+        <main>
+            <section class="parent">
+                <form>
+                <fieldset>
+                    <label>
+                    Mass (g):
+                    <input
+                        type="number"
+                        name="Mass"
+                        placeholder="0"
+                        autocomplete="--"
+                    />
+                    </label>
+                    <label>
+                        Height (in):
+                    <input
+                        type="number"
+                        name="Height"
+                        placeholder="0"
+                        autocomplete="Height"
+                    />
+                    </label>
+                    <label>
+                    Scale (x,y,z):
+                    <input
+                        type="number"
+                        name="Scale"
+                        placeholder="0"
+                        autocomplete="Scale"
+                    />
+                    </label>
+                </fieldset>
+
+                <input
+                    type="submit"
+                    value="Next"
+                />
+                <input type="reset">
+                </form>
+            </section>
+
+        </main>
+
+        <footer>
+
+        </footer>
+    </body>
+</html>

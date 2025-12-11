@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+        <title>Account Info</title>
+        <style>
+            article {
+                background-color: #129542;
+            }
+            .card {
+                border: 2px;
+				border-style: inset;
+				border-color: black;
+            }
+            .parent {
+                display: grid;
+				grid-template-columns: 2fr ;
+				grid-template-rows: 1fr;
+				grid-column-gap: 10px;
+				grid-row-gap: 0px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li><a href="/WEB--demo/index.html">Home</a></li>
+                
+            <li>
+                <details class="dropdown">
+                    <summary>
+                        Tests
+                    </summary>
+                    <ul dir="rtl">
+                        <li><a href="#">Recent Tests</a></li>
+                        <li><a href="#">New Tests</a></li>
+                        <li><a href="#">Upload Test Data</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a href="/WEB--demo/displayData.html">Results</a></li>
+                <li>Account</a></li>
+                <li>Support</li>
+                <li>About</li>
+            </ul>
+        </nav>
+
+        <h1 class="container">Account</h1>
+        <h3>First Name</h3>
+        <input type="First Name" name="Frist Name" placeholder="First Name" aria-label="First Name">
+        <h3>Last Name</h3>
+        <input type="Last Name" name="Last Name" placeholder="Last Name" aria-label="Last Name">
+        <h3>Email</h3>
+            <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email">
+                <br><br>
+            <h3>Password</h3>
+            <input type="password" name="password" placeholder="Password" aria-label="Password">
+                <br><br>
+            <h3>Location</h3>
+        <section class="container">
+            <h4>City/Town</h4>
+                <input type="City/Town" name="City/Town" placeholder="City/Town" aria-label="City/Town" autocomplete="City/Town">
+            <h4>State</h4>
+                <input type="State" name="State" placeholder="State" aria-label="State" autocomplete="State">
+            <h4>ZipCode</h4>
+                <input type="ZipCode" name="ZipCode" placeholder="ZipCode" aria-label="ZipCode" autocomplete="ZipCode">
+        </section>
+
+        <header class=>
+            <div>
+            
+            </div>
+        </header>
+
+        <fieldset>
+            <legend>Terms & Agreements:</legend>
+            <input type="checkbox" id="Terms & Agreements" name="Terms & Agreements" checked />
+            <label htmlFor="Terms & Agreements">Check box to accept Terms & Agreements</label>
+            <br><br>
+            <legend>Sign-up for Email Notifications:</legend>
+            <input type="checkbox" id="Email Notifications" name="Email Notifications" checked />
+            <label htmlFor="Email Notifications">Check box to sign-up for Email Notifications</label>
+        </fieldset>
+
+        <div role="group">
+            <button>Reset</button>
+            <button class="secondary">Save & Exit</button>
+            <button class="contrast">Save & Continue</button>
+        </div>
+        <main>
+
+        </main>
+
+        <footer>
+
+        </footer>
+    </body>
+</html>
+
+<!--
+
+-->

@@ -1,6 +1,9 @@
 from flask import Flask
+from typing import Optional
 from random import randint
-from flask import render_template, request, redirect
+from flask import render_template, request, redirect, account
+from flask import Flask, request, jsonify
+from flask import current_app, send_from_directory
 from flask import url_for
 from markupsafe import Markup
 import os
@@ -16,6 +19,8 @@ basedir=os.path.abspath(os.path.dirname(__file__)) #stores folder name
 
 app = Flask(__name__)
 app.config.from_object(Config)
+app.config['UPLOAD_FOLDER'] = 'uploads'
+
 # two different parts of db itself (db, migrate)
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
@@ -24,6 +29,49 @@ login.login_view = 'login'
 
 from models import User
 
+#file upload/download functionality source: https://medium.com/@mohitdubey_83162/python-building-a-file-upload-and-download-system-with-python-flask-69e19e2c83af
+def allowed_file(filename):
+    ALLOWED_EXTENSIONS = set(['ips'])
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.route ('/upload_file', methods=['POST'])
+def upload_file():
+    print("Reached file upload")
+    if request.method == 'POST':
+        #checks to see if file is present
+        if 'file' not in request.files:
+            return jsonify({'error': 'No file part'})
+        
+        file = request.file['file']
+
+        #checks if user has selected a file 
+        if file.filename == '':
+            return jsonify({'error': 'No file selected'})
+        
+        if file and allowed_file(file.filename):
+            filename = file.filename #secure filename can be implemented here
+            print("File is ", filename)
+
+        #create upload dir if it doesn't exist
+        if not os.path.exists(app.config['UPLOAD_FOLDER']):
+            os.makedirs(app.config['UPLOAD_FOLDER'])
+        
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        file.save(file_path)
+
+        #call document read function here:
+        #ReadDocumentsRAG.read_document(file_path)
+
+        return jsonify({'success': 'File Uploaded'})
+    else:
+        return jsonify({'error': 'Invalid file format'})
+    
+# Downloading files in flask
+@app.route("/download/<path:filename>", methods=["GET"])
+def download(filename):
+    downloads = os.path.join(current_app.root_path, "downloadable")
+    print(downloads + "/" + filename)
+    return send_from_directory(downloads, filename)
 
 @login.user_loader
 def load_user(id):
@@ -34,11 +82,12 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "ap
 #db = SQLAlchemy(app)
 #migrate = Migrate(app, db)
 
-class Material(db.Model):
-    name:so.Mapped[str] = so.mapped_column(primary_key = True) #index=True optimizes for search
-    cost:so.Mapped[float] = so.mapped_column(index=True, default=0.00)
-    description:so.Mapped[str] = so.mapped_column(default="string of somesort")
-    quantity:so.Mapped[int] = so.mapped_column(default=0)
+class Accounts(db.Model):
+    first_name:so.Mapped[str] = so.mapped_column(sa.String(64),primary_key = True) #index=True optimizes for search
+    last_name:so.Mapped[str] = so.mapped_column(sa.String(64),primary_key = True) #index=True optimizes for search
+    email:so.Mapped[str] = so.mapped_column(sa.String(120), index=True,
+                                             unique=True)
+    password:so.Mapped[Optional[str]] = so.mapped_column(sa.String(256))
 
     def __init__(self):
         pass
@@ -46,26 +95,41 @@ class Material(db.Model):
 @app.route('/')
 def home():
     return render_template('index.html')
-#data display endpoit
-@app.route("/materials", methods=["GET", "POST"])
-def view_materials():
-    query = sa.select(Material)
+
+@app.route('/login')
+def login():
+    return 'Login'
+
+@app.route('/account/')
+def projects():
+    return 'The account page'
+
+@app.route("/account", methods=["GET", "POST"])
+def sumbitAccounts_form():
+    query = sa.select(Accounts)
     d = db.seesion.scalars(query).all()
-    if request.method == 'GET':
-        # do GET stuff
+    if request.method == 'POST':
+        form_data = account.form
+
         pass
     elif request.method == 'POST':
         # do post stuff, like store form field data
-        print(f"Form submitted with name {request.form["name"]}")
-        obj = Material()
+        print(f"Form submitted with name {account.form["name"]}")
+        obj = Accounts()
         obj.description = request.form["description"]
         db.session.add(obj)
 
         pass
     db.session.commit # commit changes at the end of the route
-    return render_template('view-materials.html', materials=d)
+    return render_template('account.html', accounts=d)            
 
+@app.route('/test/')
+def projects():
+    return 'The test page'
 
+@app.route('/projects/')
+def projects():
+    return 'The project page'
 
 #from app import routes, models
 '''
