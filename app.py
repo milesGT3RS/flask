@@ -1,7 +1,8 @@
 from flask import Flask
 from typing import Optional
+from datetime import datetime, timezone
 from random import randint
-from flask import render_template, request, redirect, account
+from flask import render_template, request, redirect
 from flask import Flask, request, jsonify
 from flask import current_app, send_from_directory
 from flask import url_for
@@ -62,6 +63,17 @@ def upload_file():
         #call document read function here:
         #ReadDocumentsRAG.read_document(file_path)
 
+        while True:
+            try:
+                filename = input("Enter name of file: ")
+                
+                with open (filename, "r+") as f:
+                    contents = f.read()
+                    break
+                
+            except FileNotFoundError:
+                print("file has to be in same folder as this and end .txt")
+
         return jsonify({'success': 'File Uploaded'})
     else:
         return jsonify({'error': 'Invalid file format'})
@@ -84,10 +96,35 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "ap
 
 class Accounts(db.Model):
     first_name:so.Mapped[str] = so.mapped_column(sa.String(64),primary_key = True) #index=True optimizes for search
-    last_name:so.Mapped[str] = so.mapped_column(sa.String(64),primary_key = True) #index=True optimizes for search
+    last_name:so.Mapped[str] = so.mapped_column(sa.String(64)) #index=True optimizes for search
     email:so.Mapped[str] = so.mapped_column(sa.String(120), index=True,
                                              unique=True)
     password:so.Mapped[Optional[str]] = so.mapped_column(sa.String(256))
+
+    def __init__(self):
+        pass
+
+class Tests(db.Model):
+    test_ID:so.Mapped[str] = so.mapped_column(sa.String(64),primary_key = True) #index=True optimizes for search
+    file:so.Mapped[str] = so.mapped_column(sa.String(64)) #index=True optimizes for search
+    out_File:so.Mapped[str] = so.mapped_column(sa.String(120), index=True,
+                                             unique=True)
+    user:so.Mapped[int] = so.mapped_column(sa.ForeignKey(User.id), index=True) #index=True optimizes for search
+    # user_last:so.Mapped[str] = so.mapped_column(sa.ForeignKey(Accounts.last_name),
+                                            #    index=True) #index=True optimizes for search
+    description:so.Mapped[str] =  so.mapped_column(index=True, default="A default description")
+    timestamp: so.Mapped[datetime] = so.mapped_column(
+        index=True, default=lambda: datetime.now(timezone.utc))
+
+    def __init__(self):
+        pass
+
+class Log(db.Model):
+    log_ID:so.Mapped[str] = so.mapped_column(primary_key = True) #index=True optimizes for search
+    user:so.Mapped[int] = so.mapped_column(sa.ForeignKey(User.id)) #index=True optimizes for search
+    timestamp:so.Mapped[datetime] = so.mapped_column(index=True, default=lambda: datetime.now(timezone.utc))
+    description:so.Mapped[str] =  so.mapped_column(index=True, default="A default description")
+
 
     def __init__(self):
         pass
@@ -100,21 +137,21 @@ def home():
 def login():
     return 'Login'
 
-@app.route('/account/')
-def projects():
+@app.route('/account')
+def account():
     return 'The account page'
 
 @app.route("/account", methods=["GET", "POST"])
 def sumbitAccounts_form():
     query = sa.select(Accounts)
-    d = db.seesion.scalars(query).all()
+    d = db.session.scalars(query).all()
     if request.method == 'POST':
-        form_data = account.form
+        # form_data = request.form
 
         pass
     elif request.method == 'POST':
         # do post stuff, like store form field data
-        print(f"Form submitted with name {account.form["name"]}")
+        print(f"Form submitted with name {request.form["name"]}")
         obj = Accounts()
         obj.description = request.form["description"]
         db.session.add(obj)
@@ -124,7 +161,7 @@ def sumbitAccounts_form():
     return render_template('account.html', accounts=d)            
 
 @app.route('/test/')
-def projects():
+def projects_test():
     return 'The test page'
 
 @app.route('/projects/')

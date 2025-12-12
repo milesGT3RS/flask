@@ -4,9 +4,6 @@
 	<head>
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
         <title>Earthquake Simulation</title>
-    {% extends "base.html" %}
-    {% block head %}
-    {{ super() }}
 		<style>
 			.inline {
 				display: inline-block;
@@ -105,9 +102,8 @@
 				width: 35px;
 
 			}
-		</style>
-	{% endblock %}  
-    {% block body %}
+		</style>  
+    
 	</head>
 	<body>
 		<header class="container">
@@ -158,7 +154,6 @@
 				</ul>
 			</nav>
 		</header>
-    {% endblock %}
 		<main class="container">
 			<div class="photo-beside">
 				<div class="flex-container">
@@ -167,13 +162,12 @@
 					<div>3</div>
 				</div>
 				<div class="photo-wrapper">
-					<img class="fullwidth" src="https://media.gosciencegirls.com/wp-content/uploads/2021/05/PHOTOSYNTHESIS.jpg" />
+					<img class='inline' src="https://placecats.com/400/400" width="100" height="100" />
 				</div>
 			</div>
 			
 			<section class="parent">
-				<!--article style="border: 5px solid black;">Card Big</article-->
-	{% block content %}		
+				<!--article style="border: 5px solid black;">Card Big</article-->		
 				<div>
 						<details class="dropdown">
 							<summary role="button">Recent Tests</summary>
@@ -193,7 +187,7 @@
 							</details>
 						<article class="card">Data</article>
 				</div>
-	{% endblock %}		
+		
 			</section>
 		</main>
 		<footer>
